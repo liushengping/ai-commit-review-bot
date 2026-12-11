@@ -1,5 +1,17 @@
 # AI Commit Review Bot
 
+## Research notes
+
+> **研究问题**：不同代码托管平台的 CI 环境差异巨大，如何用一套统一抽象实现跨平台的 LLM 代码审查，并在可控 token 成本下给出结构化、可操作性强的评审结论？
+
+> **方法**：以适配器模式统一 GitHub/GitLab/Gitea/Bitbucket 四平台的事件与评论 API；对 diff 做智能截断与文件过滤后，交由兼容 OpenAI 协议的多模型从 Bug/安全/性能/质量/缺失处理五维度评审；通过评论去重更新与自动审批减少噪声。
+
+> **贡献**：① 跨平台统一审查抽象层；② 五维度结构化评审与行内评论去重机制；③ 可配置的规则引擎与并行审查，兼顾成本与覆盖度。
+
+> **评测与局限**：见 [`results/benchmark.md`](results/benchmark.md)。局限：LLM 误报仍需人工复核，样本集规模有限，结论对模型版本敏感。
+
+---
+
 > 🤖 AI 驱动的多平台 PR/MR 自动代码审查机器人。支持 GitHub、GitLab、Bitbucket、Gitea。
 
 [![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-blue?logo=githubactions)](https://github.com/features/actions)

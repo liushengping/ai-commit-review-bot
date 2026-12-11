@@ -72,20 +72,21 @@ describe('executeCommands', () => {
   });
 
   it('should handle /false-positive with valid issue', () => {
+    const fs = require('fs');
+    const os = require('os');
+    const path = require('path');
+    const repoRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'review-bot-fp-'));
     const context = {
       config: {},
-      repoRoot: '/tmp/test-fp',
+      repoRoot,
       lastReviewIssues: [
         { file: 'test.js', line: 5, severity: 'warning', category: 'bug', description: 'test' },
       ],
     };
-    // Create temp dir
-    const fs = require('fs');
-    fs.mkdirSync(context.repoRoot, { recursive: true });
     const responses = executeCommands([{ command: 'false-positive', args: '1' }], context);
     assert.equal(responses.length, 1);
     assert.ok(responses[0].includes('false positive'));
-    fs.rmSync(context.repoRoot, { recursive: true, force: true });
+    fs.rmSync(repoRoot, { recursive: true, force: true });
   });
 
   it('should handle /approve command', () => {
